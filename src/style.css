@@ -1,0 +1,9 @@
+@font-face { font-family: Boogaloo; src: url("../assets/fonts/boogaloo.ttf"); font-display: block; }
+html, body { margin: 0; height: 100%; background: #0b0816; color: #f3e9ff; font-family: system-ui, sans-serif; overflow: hidden; touch-action: none; }
+/* #w = the world, behind. #c = menus and overlays, on top. Both fill the window (sized in camera.js). */
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
+#c { z-index: 1; }
+
+/* Nothing on the page is selectable, so long-presses never pop up selection handles. The initials box stays typable. */
+html, body, canvas { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+input, textarea { -webkit-user-select: text; user-select: text; }
