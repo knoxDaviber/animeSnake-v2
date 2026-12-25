@@ -59,6 +59,11 @@ function step() {
   checkDeath();         // an enemy or mine may have killed you
 }
 
+// Paused, nothing moves by itself: draw only for a moment after any input, resize or return to the tab. That saves battery.
+let drawUntil = 0;
+for (const ev of ['pointerdown', 'pointermove', 'pointerup', 'mousemove', 'touchstart', 'touchmove', 'touchend', 'keydown', 'resize', 'orientationchange', 'blur', 'focus', 'visibilitychange', 'contextrestored'])
+  addEventListener(ev, () => { drawUntil = performance.now() + 500; }, { capture: true, passive: true });
+
 // Runs every display frame. Two fixed clocks: the hero's moves and the world tick. Drawing is smooth in between.
 // The hero moves first, so at normal speed it still acts before the world each tick, as before.
 // If anything throws, the game shows an error screen instead of silently freezing.
@@ -90,8 +95,9 @@ function loop(t) {
       }
     } catch (err) { console.error(err); S.crashed = err.message || 'error'; }
   }
+  const still = S.paused && S.alive && !S.ad && performance.now() > Math.max(drawUntil, S.giveAskUntil + 100); // "Sure?" on the Give up button runs out
   if (S.crashed) drawCrash(S.crashed);
-  else {
+  else if (!still) {
     try { updateCamera(t); draw(); } catch (err) { console.error(err); S.crashed = err.message || 'error'; }
   }
   requestAnimationFrame(loop);
